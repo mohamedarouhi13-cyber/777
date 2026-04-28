@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaussures de Foot</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+ <link rel="icon" href="777.jpeg">
+<style>
+
+table img { width: 80px; }
+input[type=number] { width: 60px; }
+</style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-black">
+  <div class="container">
+<a class="navbar-brand fw-bold" href="#"><img src="777.jpeg" alt="777" width="50px" height="50px"></a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div id="nav" class="collapse navbar-collapse">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link " href="index.html">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="contacte.html">contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="panier.html">🛒</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container ">
+  <br><br>
+<h1 class="mb-4">Votre Panier</h1>
+<br><br>
+<div class="table-responsive">
+<table class="table table-bordered align-middle ">
+<thead class="table-dark">
+<tr>
+  <th>Produit</th>
+  <th>Image</th>
+  <th>Taille</th>
+  <th>Quantité</th>
+  <th>Prix Unitaire</th>
+  <th>Total</th>
+  <th>Supprimer</th>
+</tr>
+</thead>
+<tbody id="panier-body">
+<!-- Les produits seront injectés ici via JS -->
+</tbody>
+<tfoot>
+<tr>
+  <th colspan="5" class="text-end">Total Général:</th>
+  <th id="total-general">0 DH</th>
+  <th></th>
+</tr>
+</tfoot>
+</table>
+</div>
+<div class="text-center">
+  <a href="AG.html" class="btn btn-primary">← Continuer vos achats</a>
+  <button id="vider-panier" class="btn btn-danger">Vider le Panier</button><br><br>
+  <button id="validerBtn" class="btn btn-success">Valider</button>
+</div>
+</div>
+
+<script>
+function afficherPanier() {
+  const panier = JSON.parse(localStorage.getItem('panier')) || [];
+  const tbody = document.getElementById('panier-body');
+  tbody.innerHTML = '';
+  let totalGeneral = 0;
+
+  panier.forEach((produit, index) => {
+    const totalProduit = produit.price * produit.qty;
+    totalGeneral += totalProduit;
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${produit.name}</td>
+      <td><img src="${produit.img}" alt="${produit.name}"></td>
+      <td>
+        <select class="form-select taille-select" data-index="${index}">
+          <option value="40" ${produit.taille=="40"?'selected':''}>40</option>
+          <option value="41" ${produit.taille=="41"?'selected':''}>41</option>
+          <option value="42" ${produit.taille=="42"?'selected':''}>42</option>
+          <option value="43" ${produit.taille=="43"?'selected':''}>43</option>
+        </select>
+      </td>
+      <td><input type="number" min="1" class="form-control qty-input" data-index="${index}" value="${produit.qty}"></td>
+      <td>${produit.price} DH</td>
+      <td>${totalProduit} DH</td>
+      <td><button class="btn btn-sm btn-danger remove-btn" data-index="${index}">X</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('total-general').innerText = totalGeneral + ' DH';
+
+  // Event change quantité
+  document.querySelectorAll('.qty-input').forEach(input => {
+    input.addEventListener('change', e => {
+      const i = e.target.dataset.index;
+      const val = parseInt(e.target.value);
+      if(val < 1) e.target.value = 1;
+      panier[i].qty = parseInt(e.target.value);
+      localStorage.setItem('panier', JSON.stringify(panier));
+      afficherPanier();
+    });
+  });
+
+  // Event change taille
+  document.querySelectorAll('.taille-select').forEach(select => {
+    select.addEventListener('change', e => {
+      const i = e.target.dataset.index;
+      panier[i].taille = e.target.value;
+      localStorage.setItem('panier', JSON.stringify(panier));
+    });
+  });
+
+  // Event remove produit
+  document.querySelectorAll('.remove-btn').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const i = e.target.dataset.index;
+      panier.splice(i,1);
+      localStorage.setItem('panier', JSON.stringify(panier));
+      afficherPanier();
+    });
+  });
+}
+
+// Vider panier
+document.getElementById('vider-panier').addEventListener('click', () => {
+  localStorage.removeItem('panier');
+  afficherPanier();
+});
+
+afficherPanier();
+// valider panier
+    
+        // On sélectionne le bouton
+        const bouton = document.getElementById('validerBtn');
+
+        // On ajoute un événement au clic
+        bouton.addEventListener('click', function() {
+            alert('Merci pour votre confiance !');
+        });
+    
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

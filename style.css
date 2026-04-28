@@ -1,0 +1,33 @@
+
+img{
+    
+       height: 300px;
+  
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+
+
+.image{
+width: 50px;
+height: 50px;
+}
+.disc{
+     border: 1px solid ;
+    border-radius: 10px; 
+    background:  rgb(23, 114, 250, 0.2);
+    color: black;
+    height: 150px;
+    padding: 10px;
+    
+}
+  .sidebar-pagination {
+
+  position: fixed;
+  top: 347px;    
+  right: 10px;  
+  z-index: 999;
+  
+    }
+    
