@@ -4,6 +4,12 @@
 
 777 Football Store est une démonstration de boutique en ligne spécialisée dans les chaussures de football. Le catalogue regroupe 90 modèles selon la surface de jeu. Chaque collection présente 18 paires avec une photo, une description et un prix en dirhams marocains.
 
+## Aperçu de la boutique
+
+| Ordinateur | Mobile |
+| :---: | :---: |
+| [![Accueil sur ordinateur](docs/desktop.jpg)](docs/desktop.jpg) | [![Accueil sur mobile](docs/mobile.jpg)](docs/mobile.jpg) |
+
 ## Choisir sa collection
 
 | Terrain de jeu | Collection |
